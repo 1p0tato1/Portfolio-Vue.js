@@ -1,7 +1,7 @@
 <script setup>
 import { ref, watch, computed } from 'vue';
 import { globalState } from './state.js';
-import Sidebar from './components/Sidebar.vue';
+import SidebarMenu from './components/SidebarMenu.vue';
 import LanguageSwitcher from './components/LanguageSwitcher.vue';
 import Footer from './components/Footer.vue';
 
@@ -31,7 +31,7 @@ const pageTitles = {
   en: {
     Home: 'Home',
     Experience: 'Experience',
-    Certifications: 'Certifications',
+    Certifications: 'Education',
     Contact: 'Contact',
     Skills: 'Skills',
     Projects: 'Projects'
@@ -39,7 +39,7 @@ const pageTitles = {
   fr: {
     Home: 'Accueil',
     Experience: 'Expérience',
-    Certifications: 'Certifications',
+    Certifications: 'Formation',
     Contact: 'Contact',
     Skills: 'Compétences',
     Projects: 'Projets'
@@ -50,7 +50,7 @@ const pageTitles = {
 const updatePageTitle = () => {
   const lang = globalState.lang;
   const pageTitle = pageTitles[lang][currentPage.value] || currentPage.value;
-  document.title = `${pageTitle} - Fayala`;
+  document.title = `${pageTitle} - Fayala Hakim`;
 };
 
 // Surveiller les changements de page et de langue
@@ -62,12 +62,16 @@ watch([currentPage, () => globalState.lang], updatePageTitle, { immediate: true 
     <div class="sidebar-overlay" :class="{ active: isSidebarOpen }" @click="closeNav"></div>
 
     <button class="nav-toggle" @click="toggleNav" aria-label="Menu">
-      <i class="fas fa-bars"></i>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
     </button>
 
     <LanguageSwitcher />
 
-    <Sidebar 
+    <SidebarMenu 
       :isOpen="isSidebarOpen" 
       @close="closeNav" 
       @change-page="setPage" 
