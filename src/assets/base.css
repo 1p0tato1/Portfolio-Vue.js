@@ -93,9 +93,15 @@ h4 {
 }
 
 /* Scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
 @media (hover: hover) {
   ::-webkit-scrollbar {
-    width: 10px;
+    width: 8px;
+    height: 8px;
   }
 
   ::-webkit-scrollbar-track {
@@ -105,10 +111,14 @@ h4 {
   ::-webkit-scrollbar-thumb {
     background: var(--color-border-strong);
     border-radius: var(--radius-pill);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    transition: background-color var(--transition-fast) ease;
   }
 
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-text-tertiary);
+    background-clip: padding-box;
   }
 }
 

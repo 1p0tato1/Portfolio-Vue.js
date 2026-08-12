@@ -2,10 +2,12 @@ import { ref, onMounted, onUnmounted } from 'vue';
 
 export function useActiveSection(sectionIds) {
   const activeId = ref(sectionIds[0]);
-  let observer;
+  let observer = null;
 
-  onMounted(() => {
+  const refresh = () => {
+    observer?.disconnect();
     const elements = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!elements.length) return;
 
     observer = new IntersectionObserver(
       (entries) => {
@@ -18,9 +20,10 @@ export function useActiveSection(sectionIds) {
     );
 
     elements.forEach((el) => observer.observe(el));
-  });
+  };
 
+  onMounted(refresh);
   onUnmounted(() => observer?.disconnect());
 
-  return { activeId };
+  return { activeId, refresh };
 }

@@ -263,7 +263,7 @@ const t = computed(() => {
   position: relative;
   padding-left: 1.5rem;
   border-left: 2px solid var(--color-border);
-  max-width: 760px;
+  max-width: min(960px, 100%);
   margin-inline: auto;
 }
 

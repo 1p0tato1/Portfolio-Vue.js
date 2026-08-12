@@ -22,7 +22,7 @@
   --radius-pill: 999px;
 
   --nav-height: 72px;
-  --content-max-width: 1120px;
+  --content-max-width: min(1600px, 94vw);
   --section-padding-block: clamp(5rem, 12vw, 9rem);
   --section-padding-inline: clamp(1.5rem, 6vw, 3rem);
 

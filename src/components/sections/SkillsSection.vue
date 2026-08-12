@@ -17,10 +17,10 @@ const t = computed(() => {
 
     valTitle: isEn ? 'My Values' : 'Mes Valeurs',
     values: [
-      { icon: '🎯', title: isEn ? 'Excellence' : 'Excellence', desc: isEn ? 'I aim for excellence in everything I do, continuously learning and improving to deliver the best possible results.' : "Je vise l'excellence dans tout ce que je fais, apprenant continuellement et m'améliorant pour fournir les meilleurs résultats possibles." },
-      { icon: '🌟', title: isEn ? 'Innovation' : 'Innovation', desc: isEn ? 'I adopt new technologies and creative approaches to solve complex problems and stay ahead of industry trends.' : "J'adopte de nouvelles technologies et des approches créatives pour résoudre des problèmes complexes et rester à la pointe des tendances." },
-      { icon: '🤝', title: isEn ? 'Integrity' : 'Intégrité', desc: isEn ? 'I believe in honest communication, ethical practices, and building trust through transparency and reliability.' : 'Je crois en une communication honnête, des pratiques éthiques, et la construction de la confiance par la transparence.' },
-      { icon: '📚', title: isEn ? 'Growth' : 'Croissance', desc: isEn ? 'I am committed to continuous learning and personal development, always seeking new challenges.' : "Je m'engage dans l'apprentissage continu et le développement personnel, cherchant toujours de nouveaux défis." },
+      { icon: 'fa-solid fa-bullseye', title: isEn ? 'Excellence' : 'Excellence', desc: isEn ? 'I aim for excellence in everything I do, continuously learning and improving to deliver the best possible results.' : "Je vise l'excellence dans tout ce que je fais, apprenant continuellement et m'améliorant pour fournir les meilleurs résultats possibles." },
+      { icon: 'fa-solid fa-lightbulb', title: isEn ? 'Innovation' : 'Innovation', desc: isEn ? 'I adopt new technologies and creative approaches to solve complex problems and stay ahead of industry trends.' : "J'adopte de nouvelles technologies et des approches créatives pour résoudre des problèmes complexes et rester à la pointe des tendances." },
+      { icon: 'fa-solid fa-handshake', title: isEn ? 'Integrity' : 'Intégrité', desc: isEn ? 'I believe in honest communication, ethical practices, and building trust through transparency and reliability.' : 'Je crois en une communication honnête, des pratiques éthiques, et la construction de la confiance par la transparence.' },
+      { icon: 'fa-solid fa-seedling', title: isEn ? 'Growth' : 'Croissance', desc: isEn ? 'I am committed to continuous learning and personal development, always seeking new challenges.' : "Je m'engage dans l'apprentissage continu et le développement personnel, cherchant toujours de nouveaux défis." },
     ],
 
     expTitle: isEn ? 'Skills & Expertise' : 'Compétences & Expertise',
@@ -108,7 +108,7 @@ const progressBars = computed(() => [
       <h3 class="block-title">{{ t.valTitle }}</h3>
       <div class="values-grid">
         <div v-for="(val, index) in t.values" :key="index" class="value-card surface-card">
-          <span class="value-icon">{{ val.icon }}</span>
+          <span class="value-icon"><i :class="val.icon"></i></span>
           <h4>{{ val.title }}</h4>
           <p>{{ val.desc }}</p>
         </div>
@@ -190,9 +190,16 @@ const progressBars = computed(() => [
 }
 
 .value-icon {
-  font-size: 1.75rem;
-  display: block;
-  margin-bottom: 0.75rem;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
 }
 
 .value-card h4 {

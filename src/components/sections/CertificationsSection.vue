@@ -70,7 +70,7 @@ const t = computed(() => translations[currentLang.value]);
     <div class="block" v-reveal="{ delay: 100 }">
       <h3 class="block-title">{{ t.section1 }}</h3>
       <div class="edu-card surface-card">
-        <span class="edu-icon">🎓</span>
+        <span class="edu-icon"><i class="fa-solid fa-graduation-cap"></i></span>
         <div>
           <h4>{{ t.bacTitle }}</h4>
           <p class="institution">{{ t.institution }}</p>
@@ -122,7 +122,7 @@ const t = computed(() => translations[currentLang.value]);
 
 .block {
   margin-bottom: 3.5rem;
-  max-width: 760px;
+  max-width: min(960px, 100%);
   margin-inline: auto;
 }
 

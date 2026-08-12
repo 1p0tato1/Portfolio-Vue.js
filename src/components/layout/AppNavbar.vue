@@ -1,14 +1,23 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
 import { globalState } from '../../state.js';
 import { useActiveSection } from '../../composables/useActiveSection.js';
 import { useLenis } from '../../composables/useLenis.js';
 import ThemeToggle from './ThemeToggle.vue';
 import MobileMenu from './MobileMenu.vue';
 
+const router = useRouter();
+const route = useRoute();
+const isHome = computed(() => route.name === 'home');
+
 const sectionIds = ['hero', 'experience', 'skills', 'certifications', 'projects', 'contact'];
-const { activeId } = useActiveSection(sectionIds);
+const { activeId, refresh: refreshActiveSection } = useActiveSection(sectionIds);
 const { scrollTo } = useLenis();
+
+watch(isHome, (home) => {
+  if (home) nextTick(refreshActiveSection);
+});
 
 const navItems = computed(() => {
   const isEn = globalState.lang === 'en';
@@ -36,8 +45,12 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll));
 const isMenuOpen = ref(false);
 const closeMenu = () => (isMenuOpen.value = false);
 
-const navigate = (id) => {
+const navigate = async (id) => {
   closeMenu();
+  if (!isHome.value) {
+    await router.push({ name: 'home' });
+    await nextTick();
+  }
   scrollTo(`#${id}`);
 };
 
@@ -57,7 +70,7 @@ const setLang = (lang) => {
           :key="item.id"
           :href="`#${item.id}`"
           class="nav-link"
-          :class="{ active: activeId === item.id }"
+          :class="{ active: isHome && activeId === item.id }"
           @click.prevent="navigate(item.id)"
         >
           {{ item.label }}
@@ -97,7 +110,7 @@ const setLang = (lang) => {
       </div>
     </div>
 
-    <MobileMenu :is-open="isMenuOpen" :items="navItems" :active-id="activeId" @close="closeMenu" @navigate="navigate" />
+    <MobileMenu :is-open="isMenuOpen" :items="navItems" :active-id="isHome ? activeId : ''" @close="closeMenu" @navigate="navigate" />
   </header>
 </template>
 

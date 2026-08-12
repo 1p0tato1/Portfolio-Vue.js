@@ -6,16 +6,9 @@ import { useLenis } from './composables/useLenis.js';
 import AppNavbar from './components/layout/AppNavbar.vue';
 import AppFooter from './components/layout/AppFooter.vue';
 
-import HeroSection from './components/sections/HeroSection.vue';
-import ExperienceSection from './components/sections/ExperienceSection.vue';
-import SkillsSection from './components/sections/SkillsSection.vue';
-import CertificationsSection from './components/sections/CertificationsSection.vue';
-import ProjectsSection from './components/sections/ProjectsSection.vue';
-import ContactSection from './components/sections/ContactSection.vue';
-
 useLenis();
 
-const pageTitle = computed(() => (globalState.lang === 'en' ? 'Fayala Hakim — Portfolio' : 'Fayala Hakim — Portfolio'));
+const pageTitle = computed(() => 'Fayala Hakim — Portfolio');
 
 watch(
   () => globalState.lang,
@@ -31,12 +24,7 @@ watch(
     <AppNavbar />
 
     <main>
-      <HeroSection />
-      <ExperienceSection />
-      <SkillsSection />
-      <CertificationsSection />
-      <ProjectsSection />
-      <ContactSection />
+      <RouterView />
     </main>
 
     <AppFooter />
