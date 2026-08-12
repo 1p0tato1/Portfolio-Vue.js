@@ -79,8 +79,10 @@ const setLang = (lang) => {
 
       <div class="navbar-actions">
         <div class="lang-toggle">
+          <span class="lang-slider" :class="{ 'is-en': globalState.lang === 'en' }"></span>
           <button
             type="button"
+            class="lang-option"
             :class="{ active: globalState.lang === 'fr' }"
             @click="setLang('fr')"
           >
@@ -88,6 +90,7 @@ const setLang = (lang) => {
           </button>
           <button
             type="button"
+            class="lang-option"
             :class="{ active: globalState.lang === 'en' }"
             @click="setLang('en')"
           >
@@ -202,30 +205,46 @@ const setLang = (lang) => {
 }
 
 .lang-toggle {
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 2px;
   padding: 3px;
   border-radius: var(--radius-pill);
   background: var(--color-bg-elevated-2);
   border: 1px solid var(--color-border);
 }
 
-.lang-toggle button {
+.lang-slider {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  box-shadow: 0 2px 10px var(--color-accent-soft);
+  transition: transform var(--transition-base) var(--ease-premium);
+}
+
+.lang-slider.is-en {
+  transform: translateX(100%);
+}
+
+.lang-option {
+  position: relative;
+  z-index: 1;
+  flex: 1;
   padding: 0.3rem 0.65rem;
   border-radius: var(--radius-pill);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.03em;
+  text-align: center;
   color: var(--color-text-tertiary);
-  transition:
-    color var(--transition-fast) var(--ease-premium),
-    background-color var(--transition-fast) var(--ease-premium);
+  transition: color var(--transition-base) var(--ease-premium);
 }
 
-.lang-toggle button.active {
+.lang-option.active {
   color: var(--color-accent-contrast);
-  background: var(--color-accent);
 }
 
 .hamburger {

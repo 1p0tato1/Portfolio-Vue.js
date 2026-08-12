@@ -1,11 +1,12 @@
 <script setup>
 defineProps({
   id: { type: String, required: true },
+  center: { type: Boolean, default: false },
 });
 </script>
 
 <template>
-  <section :id="id" class="section-shell">
+  <section :id="id" class="section-shell" :class="{ center }">
     <div class="container">
       <slot />
     </div>
@@ -17,8 +18,12 @@ defineProps({
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   padding-block: var(--section-padding-block);
   scroll-margin-top: var(--nav-height);
+}
+
+.section-shell.center {
+  justify-content: center;
 }
 </style>

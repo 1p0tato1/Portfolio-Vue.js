@@ -10,7 +10,6 @@ const { projects } = useProjects();
 const t = computed(() => {
   const isEn = currentLang.value === 'en';
   return {
-    eyebrow: 'Portfolio',
     title: isEn ? 'My Projects' : 'Mes Projets',
     subtitle: isEn ? 'Showcasing my work and achievements' : 'Présentation de mon travail et de mes réalisations',
   };
@@ -20,7 +19,6 @@ const t = computed(() => {
 <template>
   <SectionShell id="projects">
     <div class="section-header" v-reveal>
-      <p class="eyebrow">{{ t.eyebrow }}</p>
       <h2 class="section-heading">{{ t.title }}</h2>
       <p class="section-subheading">{{ t.subtitle }}</p>
     </div>

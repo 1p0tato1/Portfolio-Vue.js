@@ -160,7 +160,6 @@ const toggleSection = (expIndex, sectionIndex) => {
 const t = computed(() => {
   const isEn = currentLang.value === 'en';
   return {
-    eyebrow: isEn ? 'Background' : 'Parcours',
     title: isEn ? 'Education & Experience' : 'Éducation et Expérience',
     subtitle: isEn ? 'My professional background and achievements' : 'Mon parcours professionnel et mes réalisations',
     sectionEdu: isEn ? 'Education' : 'Éducation',
@@ -172,7 +171,6 @@ const t = computed(() => {
 <template>
   <SectionShell id="experience">
     <div class="section-header" v-reveal>
-      <p class="eyebrow">{{ t.eyebrow }}</p>
       <h2 class="section-heading">{{ t.title }}</h2>
       <p class="section-subheading">{{ t.subtitle }}</p>
     </div>

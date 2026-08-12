@@ -7,7 +7,6 @@ const currentLang = computed(() => globalState.lang);
 
 const translations = {
   en: {
-    eyebrow: 'Credentials',
     pageTitle: 'Diplomas & Certifications',
     pageSubtitle: 'My educational background and professional certifications',
     section1: 'Educational Diplomas',
@@ -31,7 +30,6 @@ const translations = {
     learnText: 'I have a strong passion for continuous learning, and I make it a part of my daily routine. I enjoy expanding my knowledge by watching educational videos, taking free online courses on various platforms, and exploring new resources whenever possible.',
   },
   fr: {
-    eyebrow: 'Diplômes',
     pageTitle: 'Diplômes & Certifications',
     pageSubtitle: 'Mon parcours éducatif et mes certifications professionnelles',
     section1: 'Diplômes Éducatifs',
@@ -62,7 +60,6 @@ const t = computed(() => translations[currentLang.value]);
 <template>
   <SectionShell id="certifications">
     <div class="section-header" v-reveal>
-      <p class="eyebrow">{{ t.eyebrow }}</p>
       <h2 class="section-heading">{{ t.pageTitle }}</h2>
       <p class="section-subheading">{{ t.pageSubtitle }}</p>
     </div>

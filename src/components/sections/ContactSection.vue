@@ -9,7 +9,6 @@ const currentLang = computed(() => globalState.lang);
 const t = computed(() => {
   const isEn = currentLang.value === 'en';
   return {
-    eyebrow: 'Contact',
     title: isEn ? 'Connect With Me' : 'Connectez-vous avec Moi',
     subtitle: isEn
       ? 'The fastest ways to reach me.'
@@ -21,7 +20,6 @@ const t = computed(() => {
 <template>
   <SectionShell id="contact">
     <div class="contact-content" v-reveal>
-      <p class="eyebrow">{{ t.eyebrow }}</p>
       <h2 class="section-heading">{{ t.title }}</h2>
       <p class="section-subheading">{{ t.subtitle }}</p>
 

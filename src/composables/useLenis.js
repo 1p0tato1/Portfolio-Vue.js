@@ -29,7 +29,7 @@ export function useLenis() {
 
   const scrollTo = (target, options) => {
     if (lenis) {
-      lenis.scrollTo(target, { offset: -72, ...options });
+      lenis.scrollTo(target, options);
     } else {
       document.querySelector(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
