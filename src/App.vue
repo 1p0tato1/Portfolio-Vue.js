@@ -1,104 +1,52 @@
 <script setup>
-import { ref, watch, computed } from 'vue';
+import { watch, computed } from 'vue';
 import { globalState } from './state.js';
-import Sidebar from './components/Sidebar.vue';
-import LanguageSwitcher from './components/LanguageSwitcher.vue';
-import Footer from './components/Footer.vue';
+import { useLenis } from './composables/useLenis.js';
 
-// Importation des pages (Composants)
-import Home from './components/Home.vue';
-import Experience from './components/Experience.vue';
-import Certifications from './components/Certifications.vue';
-import Contact from './components/Contact.vue';
-import Skills from './components/Skills.vue';
-import Projects from './components/Projects.vue';
+import AppNavbar from './components/layout/AppNavbar.vue';
+import AppFooter from './components/layout/AppFooter.vue';
 
-// État de la navigation
-const currentPage = ref('Home');
-const isSidebarOpen = ref(false);
+import HeroSection from './components/sections/HeroSection.vue';
+import ExperienceSection from './components/sections/ExperienceSection.vue';
+import SkillsSection from './components/sections/SkillsSection.vue';
+import CertificationsSection from './components/sections/CertificationsSection.vue';
+import ProjectsSection from './components/sections/ProjectsSection.vue';
+import ContactSection from './components/sections/ContactSection.vue';
 
-const toggleNav = () => isSidebarOpen.value = !isSidebarOpen.value;
-const closeNav = () => isSidebarOpen.value = false;
+useLenis();
 
-// Fonction pour changer de page
-const setPage = (pageName) => {
-  currentPage.value = pageName;
-  window.scrollTo(0, 0); // Remonter en haut de page
-};
+const pageTitle = computed(() => (globalState.lang === 'en' ? 'Fayala Hakim — Portfolio' : 'Fayala Hakim — Portfolio'));
 
-// Titres de pages en français et anglais
-const pageTitles = {
-  en: {
-    Home: 'Home',
-    Experience: 'Experience',
-    Certifications: 'Certifications',
-    Contact: 'Contact',
-    Skills: 'Skills',
-    Projects: 'Projects'
+watch(
+  () => globalState.lang,
+  () => {
+    document.title = pageTitle.value;
   },
-  fr: {
-    Home: 'Accueil',
-    Experience: 'Expérience',
-    Certifications: 'Certifications',
-    Contact: 'Contact',
-    Skills: 'Compétences',
-    Projects: 'Projets'
-  }
-};
-
-// Mise à jour dynamique du titre de la page
-const updatePageTitle = () => {
-  const lang = globalState.lang;
-  const pageTitle = pageTitles[lang][currentPage.value] || currentPage.value;
-  document.title = `${pageTitle} - Fayala`;
-};
-
-// Surveiller les changements de page et de langue
-watch([currentPage, () => globalState.lang], updatePageTitle, { immediate: true });
+  { immediate: true },
+);
 </script>
 
 <template>
-  <div class="app-container">
-    <div class="sidebar-overlay" :class="{ active: isSidebarOpen }" @click="closeNav"></div>
+  <div class="app-shell">
+    <AppNavbar />
 
-    <button class="nav-toggle" @click="toggleNav" aria-label="Menu">
-      <i class="fas fa-bars"></i>
-    </button>
+    <main>
+      <HeroSection />
+      <ExperienceSection />
+      <SkillsSection />
+      <CertificationsSection />
+      <ProjectsSection />
+      <ContactSection />
+    </main>
 
-    <LanguageSwitcher />
-
-    <Sidebar 
-      :isOpen="isSidebarOpen" 
-      @close="closeNav" 
-      @change-page="setPage" 
-    />
-
-    <div class="main-content">
-      <Home v-if="currentPage === 'Home'" @change-page="setPage" />
-      <Experience v-if="currentPage === 'Experience'" />
-      <Certifications v-if="currentPage === 'Certifications'" />
-      <Contact v-if="currentPage === 'Contact'" />
-      <Skills v-if="currentPage === 'Skills'" />
-      <Projects v-if="currentPage === 'Projects'" />
-    </div>
-    
-    <Footer />
+    <AppFooter />
   </div>
 </template>
 
-<style>
-/* Importation du CSS Global */
-@import './assets/main.css';
-
-/* App container for footer positioning */
-.app-container {
+<style scoped>
+.app-shell {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-}
-
-/* Ajustement pour que le bouton burger reste visible au-dessus de tout */
-.nav-toggle {
-  z-index: 1100;
 }
 </style>
