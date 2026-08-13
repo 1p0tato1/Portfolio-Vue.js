@@ -42,7 +42,10 @@ const backToProjects = () => scrollTo('#projects');
           <i :class="project.coverIcon"></i>
         </div>
         <div class="detail-heading">
-          <span class="project-status" :class="project.statusClass">{{ project.status }}</span>
+          <div class="badge-row">
+            <span class="project-status" :class="project.statusClass">{{ project.status }}</span>
+            <span class="category-badge">{{ project.category }}</span>
+          </div>
           <h1 class="detail-title">{{ project.title }}</h1>
           <div class="detail-tags">
             <span v-for="tag in project.tags" :key="tag" class="tech-badge">{{ tag }}</span>
@@ -138,6 +141,13 @@ const backToProjects = () => scrollTo('#projects');
   font-size: clamp(3rem, 8vw, 5rem);
 }
 
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
 .detail-title {
   font-size: clamp(2rem, 4vw, 3rem);
   margin: 0.75rem 0 1rem;
@@ -172,9 +182,24 @@ const backToProjects = () => scrollTo('#projects');
   color: var(--color-success);
 }
 
+.project-status.ongoing {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
 .project-status.suspended {
   background: rgba(255, 69, 58, 0.15);
   color: var(--color-error);
+}
+
+.category-badge {
+  background: var(--color-bg-elevated);
+  color: var(--color-accent);
+  border: 1px solid var(--color-border);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 600;
 }
 
 .detail-grid {

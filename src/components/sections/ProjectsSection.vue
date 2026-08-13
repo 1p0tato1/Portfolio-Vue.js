@@ -32,6 +32,7 @@ const t = computed(() => {
       >
         <div class="project-cover">
           <i :class="project.coverIcon"></i>
+          <span class="category-badge">{{ project.category }}</span>
         </div>
         <h3 class="project-title">{{ project.title }}</h3>
       </RouterLink>
@@ -73,6 +74,7 @@ const t = computed(() => {
 }
 
 .project-cover {
+  position: relative;
   aspect-ratio: 16 / 10;
   display: flex;
   align-items: center;
@@ -80,6 +82,19 @@ const t = computed(() => {
   background: linear-gradient(145deg, var(--color-accent-soft), var(--color-bg-elevated-2));
   color: var(--color-accent);
   font-size: 2.5rem;
+}
+
+.category-badge {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  background: var(--color-bg-elevated);
+  color: var(--color-accent);
+  border: 1px solid var(--color-border);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 600;
 }
 
 .project-title {
