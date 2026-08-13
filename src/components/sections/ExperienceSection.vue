@@ -10,63 +10,157 @@ const educationData = computed(() => {
   return [
     {
       id: 1,
-      title: isEn ? 'Engineering Student' : 'Étudiant en Ingénierie',
-      school: 'Télécom Saint-Étienne',
-      location: '',
-      date: '2024 - 2027',
+      title: isEn
+        ? 'Double Degree — Machine Learning and Data Mining (MLDM)'
+        : 'Double Diplôme — Machine Learning and Data Mining (MLDM)',
+      school: isEn ? 'Jean-Monnet University' : 'Université Jean-Monnet',
+      location: 'Saint-Étienne, France',
+      date: '2026 - 2027',
       desc: isEn
-        ? 'As an engineering student, I am developing strong skills in computer science, data science, and AI. My studies combine theoretical knowledge with practical projects.'
-        : "En tant qu'étudiant en ingénierie, je développe de solides compétences en informatique, science des données et intelligence artificielle. Mes études combinent connaissances théoriques et projets pratiques.",
+        ? 'This double degree is offered in partnership between my engineering school (Télécom Saint-Étienne) and Jean-Monnet University. I am following this track during the final year of my engineering studies, deepening my expertise in machine learning and data mining through research-oriented coursework and a dedicated project. Courses I am taking this year include:'
+        : "Ce double diplôme est proposé dans le cadre d'un partenariat entre mon école d'ingénieur (Télécom Saint-Étienne) et l'Université Jean-Monnet. Je suis ce parcours durant la dernière année de mes études d'ingénieur, afin d'approfondir mes compétences en machine learning et en fouille de données à travers des enseignements orientés recherche et un projet dédié. Voici les cours que je suis cette année :",
       bullets: isEn
-        ? ['C++, Python, HTML, CSS, JS, JAVA, SQL, Git', 'Cybersecurity fundamentals', 'Collaborative engineering projects', 'Data analysis & Mathematics']
-        : ['C++, Python, HTML, CSS, JS, JAVA, SQL, Git', 'Fondamentaux de la cybersécurité', "Projets d'ingénierie collaboratifs", 'Analyse de données & Mathématiques'],
-      tags: ['C++', 'HTML', 'CSS', 'JS', 'JAVA', 'SQL', 'Git'],
+        ? [
+            'Probabilistic Graphical Models',
+            'Data Mining for Big Data',
+            'Machine Learning and Data Mining Project',
+            'Project Management',
+            'Manutech Week',
+          ]
+        : [
+            'Modèles Graphiques Probabilistes',
+            'Fouille de Données pour le Big Data',
+            'Projet Machine Learning et Data Mining',
+            'Gestion de Projet',
+            'Semaine Manutech',
+          ],
+      link: 'https://mldm.univ-st-etienne.fr/',
     },
     {
       id: 2,
+      title: isEn ? 'Engineering Student' : 'Étudiant Ingénieur',
+      school: 'Télécom Saint-Étienne',
+      location: 'Saint-Étienne, France',
+      date: '2024 - 2027',
+      desc: isEn
+        ? 'As an engineering student specializing in Software Architecture, I am developing strong skills in computer science, data science, and AI. My studies combine theoretical foundations with hands-on projects, DevOps practices, and teamwork.'
+        : "En tant qu'étudiant ingénieur spécialisé en Architecture Logicielle, je développe de solides compétences en informatique, science des données et intelligence artificielle. Mes études combinent bases théoriques, projets pratiques, pratiques DevOps et travail d'équipe.",
+      bullets: isEn
+        ? ['Machine Learning', 'Deep Learning', 'Collaborative engineering projects', 'Data analysis & Mathematics']
+        : ['Machine Learning', 'Deep Learning', "Projets d'ingénierie collaboratifs", 'Analyse de données & Mathématiques'],
+      tags: ['Python', 'C++', 'HTML', 'CSS', 'JS', 'JAVA', 'SQL', 'Git'],
+      link: 'https://www.telecom-st-etienne.fr/',
+    },
+    {
+      id: 3,
       title: isEn ? 'Preparatory Class (CPGE TSI)' : 'Classe préparatoire (CPGE TSI)',
       school: 'Lycée Touchard Washington',
       location: 'Le Mans, France',
       date: '2022 - 2024',
       desc: isEn
-        ? 'Two years of intensive studies building a solid foundation in mathematics, physics, and engineering sciences.'
-        : "Pendant deux années d'études intensives, j'ai construit une base solide en mathématiques, physique et sciences de l'ingénieur.",
+        ? 'Two years of intensive studies in preparatory class TSI, building a solid foundation in mathematics, physics, and engineering sciences.'
+        : "Deux années d'études intensives en classe préparatoire TSI, durant lesquelles j'ai construit une base solide en mathématiques, physique et sciences de l'ingénieur.",
       bullets: isEn
         ? ['Advanced Mathematics & Physics', 'Analytical thinking & Problem solving']
         : ['Mathématiques & Physique avancées', 'Esprit analytique & Résolution de problèmes'],
-      tags: ['Python', 'Maths', 'Physique', 'Mécanique'],
+      tags: ['Maths', 'Physics', 'Mechanics', 'Electronics', 'Python'],
     },
     {
-      id: 3,
+      id: 4,
       title: isEn ? 'Baccalaureat Degree' : 'Baccalauréat',
       school: 'Lycée Les Élites',
       location: 'Sousse, Tunisie',
-      date: '2018 - 2020',
+      date: '2021 - 2022',
       desc: isEn
-        ? 'Obtained the Tunisian Baccalaureat in Technical Sciences with Highest Honors.'
-        : 'J\'ai obtenu le Baccalauréat tunisien en Sciences Techniques avec Mention Très Bien.',
+        ? 'Obtained the Tunisian Baccalaureat in Technical Sciences with Highest Honors (Mention Très Bien).'
+        : "J'ai obtenu le Baccalauréat tunisien en Sciences Techniques avec Mention Très Bien.",
       bullets: [],
-      tags: ['Maths', 'Physique', 'Tech'],
+      tags: ['Maths', 'Physics', 'Mechanics', 'Electronics', 'Python'],
     },
   ];
 });
 
 const experienceData = ref([
   {
+    id: 4,
+    roleFr: 'Stagiaire Chercheur',
+    roleEn: 'Research Intern',
+    company: 'Laboratoire Hubert Curien',
+    locationFr: 'Saint-Étienne, France - Juillet 2026',
+    locationEn: 'Saint-Étienne, France - July 2026',
+    logo: '/images/labhc.png',
+    link: 'https://laboratoirehubertcurien.univ-st-etienne.fr/en/index.html',
+    resources: [
+      {
+        labelFr: 'Voir le code (GitHub)',
+        labelEn: 'View code (GitHub)',
+        url: 'https://github.com/1p0tato1/SemanticCurves',
+        icon: 'fa-brands fa-github',
+      },
+      {
+        labelFr: 'Rapport de stage (PDF)',
+        labelEn: 'Internship report (PDF)',
+        url: '/pdfs/SemanticCurves.pdf',
+        icon: 'fas fa-file-pdf',
+      },
+    ],
+    sections: [
+      {
+        titleFr: 'Informations sur le Laboratoire',
+        titleEn: 'About the Laboratory',
+        contentFr:
+          'Le Laboratoire Hubert Curien (UMR CNRS 6524) est un laboratoire de recherche multidisciplinaire spécialisé notamment en sciences des données et intelligence artificielle. Situé à Saint-Étienne, il regroupe des chercheurs de renommée internationale travaillant sur des thématiques innovantes en apprentissage automatique et traitement du langage naturel.',
+        contentEn:
+          'The Laboratoire Hubert Curien (UMR CNRS 6524) is a multidisciplinary research laboratory, notably specializing in data science and artificial intelligence. Located in Saint-Étienne, it brings together internationally renowned researchers working on innovative themes in machine learning and natural language processing.',
+        isOpen: false,
+      },
+      {
+        titleFr: 'Informations sur le stage',
+        titleEn: 'About the internship',
+        contentFr:
+          "Ce stage de recherche porte sur les représentations de phrases en NLP. Plutôt que de résumer une phrase en un seul vecteur (pooling classique), j'ai étudié une approche alternative : représenter chaque phrase comme une trajectoire d'embeddings de tokens dans l'espace de représentation d'un modèle de langage pré-entraîné. L'objectif était de déterminer si la géométrie de ces trajectoires (leur forme, leur dynamique) permet de mieux capturer la similarité sémantique entre phrases que les méthodes de pooling classiques.",
+        contentEn:
+          "This research internship focuses on sentence representations in NLP. Instead of collapsing a sentence into a single vector (classical pooling), I studied an alternative approach: representing each sentence as a trajectory of token embeddings in the representation space of a pretrained language model. The goal was to determine whether the geometry of these trajectories (their shape, their dynamics) better captures semantic similarity between sentences than classical pooling methods.",
+        isOpen: false,
+      },
+      {
+        titleFr: 'Responsabilités Principales',
+        titleEn: 'Main Responsibilities',
+        contentListFr: [
+          "Extraction de trajectoires d'embeddings de tokens sur plusieurs architectures de modèles.",
+          "Implémentation et évaluation de différentes métriques de distance entre trajectoires.",
+          'Conception de transformations géométriques pour améliorer la comparaison des trajectoires.',
+          'Évaluation systématique sur plusieurs benchmarks et pour chaque couche des modèles.',
+          "Fine-tuning de modèles avec une fonction de perte Soft-DTW pour optimiser la géométrie des trajectoires.",
+        ],
+        contentListEn: [
+          'Extracted token embedding trajectories across multiple model architectures.',
+          'Implemented and evaluated different distance metrics between trajectories.',
+          'Designed geometric transformations to improve trajectory comparison.',
+          'Ran systematic evaluations across multiple benchmarks and across model layers.',
+          'Fine-tuned models using a Soft-DTW loss function to optimize trajectory geometry.',
+        ],
+        isOpen: false,
+      },
+    ],
+  },
+  {
     id: 1,
     roleFr: 'Responsable Communication',
     roleEn: 'Communication Manager',
     company: 'Inspire JE',
-    locationFr: 'Saint-Étienne, France - Actuellement...',
-    locationEn: 'Saint-Étienne, France - Currently...',
+    locationFr: 'Saint-Étienne, France - de Avril 2025 à Avril 2026',
+    locationEn: 'Saint-Étienne, France - From April 2025 to April 2026',
     logo: '/images/inspire.png',
     link: 'https://inspire-telecom.com',
     sections: [
       {
         titleFr: "Qu'est-ce qu'une Junior Entreprise ?",
         titleEn: 'What is a Junior Enterprise?',
-        contentFr: 'Une Junior Entreprise est une organisation à but non lucratif dirigée par des étudiants, fournissant des services professionnels aux entreprises.',
-        contentEn: 'A Junior Enterprise is a non-profit organization run by students, providing professional services to companies.',
+        contentFr:
+          'Une Junior Entreprise est une organisation à but non lucratif dirigée par des étudiants, fournissant des services professionnels aux entreprises tout en offrant une première expérience concrète du monde du travail.',
+        contentEn:
+          'A Junior Enterprise is a non-profit organization run by students, providing professional services to companies while offering a first hands-on experience of the professional world.',
         isOpen: false,
       },
       {
@@ -164,6 +258,7 @@ const t = computed(() => {
     subtitle: isEn ? 'My professional background and achievements' : 'Mon parcours professionnel et mes réalisations',
     sectionEdu: isEn ? 'Education' : 'Éducation',
     sectionExp: isEn ? 'Professional Experience' : 'Expérience Professionnelle',
+    moreDetails: isEn ? 'More details' : 'Plus de détails',
   };
 });
 </script>
@@ -191,9 +286,18 @@ const t = computed(() => {
             <ul v-if="edu.bullets.length" class="job-bullets">
               <li v-for="(bullet, i) in edu.bullets" :key="i">{{ bullet }}</li>
             </ul>
-            <div class="tech-tags">
+            <div class="tech-tags" v-if="edu.tags">
               <span v-for="(tag, k) in edu.tags" :key="k" class="tech-tag">{{ tag }}</span>
             </div>
+            <a
+              v-if="edu.link"
+              class="details-link"
+              :href="edu.link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fas fa-arrow-up-right-from-square"></i> {{ t.moreDetails }}
+            </a>
           </div>
         </div>
       </div>
@@ -228,6 +332,19 @@ const t = computed(() => {
                 </li>
               </ul>
             </div>
+          </div>
+
+          <div v-if="exp.resources" class="exp-resources">
+            <a
+              v-for="(res, ri) in exp.resources"
+              :key="ri"
+              class="download-tag"
+              :href="res.url"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i :class="res.icon"></i> {{ currentLang === 'en' ? res.labelEn : res.labelFr }}
+            </a>
           </div>
         </div>
       </div>
@@ -341,6 +458,7 @@ const t = computed(() => {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+  margin-bottom: 0.75rem;
 }
 
 .tech-tag {
@@ -350,6 +468,24 @@ const t = computed(() => {
   border-radius: var(--radius-pill);
   font-size: 0.72rem;
   color: var(--color-text-secondary);
+}
+
+.details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent-soft);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: transform var(--transition-fast) var(--ease-premium);
+}
+
+.details-link:hover {
+  transform: translateY(-2px);
 }
 
 .cards-grid {
@@ -430,5 +566,33 @@ const t = computed(() => {
 .accordion-body li {
   list-style: disc;
   margin-bottom: 0.3rem;
+}
+
+.exp-resources {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+}
+
+.exp-resources .download-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent-soft);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: transform var(--transition-fast) var(--ease-premium);
+}
+
+.exp-resources .download-tag:hover {
+  transform: translateY(-2px);
 }
 </style>

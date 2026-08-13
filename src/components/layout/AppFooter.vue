@@ -10,7 +10,7 @@ const t = computed(() => {
   return {
     copyright: isEn ? 'All rights reserved' : 'Tous droits réservés',
     lastUpdate: isEn ? 'Last updated' : 'Dernière mise à jour',
-    lastUpdatedDate: isEn ? 'February 2026' : 'Février 2026',
+    lastUpdatedDate: isEn ? 'August 2026' : 'Août 2026',
   };
 });
 </script>

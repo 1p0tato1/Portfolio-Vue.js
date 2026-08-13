@@ -9,7 +9,6 @@ const t = computed(() => {
     title: isEn ? 'Skills' : 'Compétences',
     subtitle: isEn ? 'Discover the skills I have acquired throughout my journey' : "Découvrez les compétences que j'ai acquises tout au long de mon parcours",
 
-    expTitle: isEn ? 'Skills & Expertise' : 'Compétences & Expertise',
     techTitle: isEn ? 'Technical Skills' : 'Compétences Techniques',
     softTitle: isEn ? 'Soft Skills' : 'Compétences Humaines',
     cats: {
@@ -26,7 +25,7 @@ const t = computed(() => {
 
 const techSkills = {
   langs: ['Python', 'C++', 'HTML', 'CSS', 'JavaScript', 'TypeScript', 'JAVA'],
-  tools: ['Git & GitHub', 'VSCode', 'Linux'],
+  tools: ['Git & GitHub', 'VSCode', 'JetBrains IDEs', 'Linux'],
   db: ['MySQL', 'Python for ML', 'Data Analysis'],
   design: ['Canva', 'Adobe Illustrator', 'Adobe Photoshop'],
 };

@@ -37,10 +37,10 @@ const resetTilt = () => {
 const t = computed(() => {
   const isEn = currentLang.value === 'en';
   return {
-    headline: isEn ? 'Building clean, thoughtful software.' : 'Concevoir des logiciels clairs et réfléchis.',
+    headline: isEn ? 'Seeking for a 6-month internship.' : 'Recherche d\'un Stage de Fin d\'Etudes de 6 mois.',
     sub: isEn
-      ? 'I design and build data-driven applications, blending solid engineering fundamentals with a genuine curiosity for machine learning.'
-      : "Je conçois et développe des applications orientées données, en combinant des bases solides en ingénierie avec une réelle curiosité pour le machine learning.",
+      ? 'I am currently in my 3rd year of engineering school, looking for a 6-month internship in the field of artificial intelligence or machine learning.'
+      : "Je suis en 3ème année du cycle ingénieur, à la recherche d'un stage de fin d'études de 6 mois, dans le domaine de l'intelligence artificielle ou du machine learning.",
     ctaProjects: isEn ? 'View projects' : 'Voir les projets',
     ctaContact: isEn ? 'Get in touch' : 'Me contacter',
     cardName: 'Fayala Hakim',
@@ -48,9 +48,9 @@ const t = computed(() => {
     location: isEn ? 'Saint-Étienne, France' : 'Saint-Étienne, France',
     aboutTitle: isEn ? 'About' : 'À propos',
     aboutText: isEn
-      ? 'Curious student and self-driven developer focused on clean, accessible and efficient web experiences.'
-      : "Étudiant curieux et développeur autodidacte, concentré sur des expériences web propres, accessibles et efficaces.",
-    skillsTitle: isEn ? 'Key skills' : 'Compétences clés',
+      ? 'I design and build data-driven applications, blending solid engineering fundamentals with a genuine curiosity for machine learning and AI.'
+      : "Je suis un étudiant curieux et passionné par le développement logiciel et l'intelligence artificielle, curieux de résoudre des problèmes complexes et de contribuer à l'innovation technologique.",
+    skillsTitle: isEn ? 'Coding skills' : 'Compétences de codage',
   };
 });
 </script>
@@ -77,7 +77,7 @@ const t = computed(() => {
         <div class="profile-card" ref="cardInner">
           <div class="face-scroll">
             <header class="face-header">
-              <img src="/images/profile-picture.png" alt="Fayala Hakim" class="face-avatar" />
+              <img src="/images/profile-transparent-picture.png" alt="Fayala Hakim" class="face-avatar" />
               <div>
                 <h2 class="face-name">{{ t.cardName }}</h2>
                 <p class="face-role">{{ t.cardRole }}</p>
@@ -93,11 +93,11 @@ const t = computed(() => {
             <section class="face-section">
               <h3>{{ t.skillsTitle }}</h3>
               <div class="skill-chip-grid">
+                <div class="skill-chip"><i class="fa-brands fa-python"></i> Python</div>
+                <div class="skill-chip"><i class="fa-brands fa-git-alt"></i> Git</div>
                 <div class="skill-chip"><i class="fa-brands fa-html5"></i> HTML</div>
                 <div class="skill-chip"><i class="fa-brands fa-css3-alt"></i> CSS</div>
                 <div class="skill-chip"><i class="fa-brands fa-js"></i> JS</div>
-                <div class="skill-chip"><i class="fa-brands fa-python"></i> Python</div>
-                <div class="skill-chip"><i class="fa-brands fa-git-alt"></i> Git</div>
                 <div class="skill-chip">
                   <img src="/images/cpp-logo.png" alt="C++" class="cpp-logo" /> C++
                 </div>
@@ -186,6 +186,7 @@ const t = computed(() => {
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid var(--color-accent);
+  background-color: var(--color-bg-primary);
 }
 
 .face-name {

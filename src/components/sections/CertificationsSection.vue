@@ -21,13 +21,17 @@ const translations = {
       '<strong>Computer Science –</strong> introduction to algorithms and programming.',
     ],
     bacDownload: 'View Diploma (French Only)',
+
     section2: 'Online Learning',
     kaggleTitle: "Kaggle's Online Courses Certifications",
     kaggleDate: 'Issued: Summer 2025',
     kaggleDesc: 'I completed several Kaggle online course certifications, which gave me hands-on experience in data science, machine learning, and AI. They’re very practical, with interactive coding exercises and real-world projects that helped me strengthen my skills.',
     kaggleDownload: 'Download Kaggle Certificates',
-    section3: 'Continuous Learning',
-    learnText: 'I have a strong passion for continuous learning, and I make it a part of my daily routine. I enjoy expanding my knowledge by watching educational videos, taking free online courses on various platforms, and exploring new resources whenever possible.',
+
+    claudeTitle: 'Claude AI Certification',
+    claudeDate: 'Issued: 2026',
+    claudeDesc: 'AI is becoming a central part of every field, so knowing how to use it well is just as important as knowing how to build with it. I completed these certifications to better understand how to work effectively with AI tools like Claude.',
+    claudeDownload: 'Download Claude Certificates',
   },
   fr: {
     pageTitle: 'Diplômes & Certifications',
@@ -44,13 +48,17 @@ const translations = {
       '<strong>Informatique –</strong> introduction aux algorithmes et à la programmation.',
     ],
     bacDownload: 'Voir le Diplôme (Français)',
+
     section2: 'Apprentissage en Ligne',
     kaggleTitle: 'Certifications des Cours en Ligne Kaggle',
     kaggleDate: 'Délivré : Été 2025',
     kaggleDesc: "J'ai complété plusieurs certifications Kaggle, acquérant une expérience pratique en science des données, machine learning et IA grâce à des exercices de codage interactifs et des projets concrets.",
-    kaggleDownload: 'Télécharger Certificats',
-    section3: 'Apprentissage Continu',
-    learnText: "J'ai une forte passion pour l'apprentissage continu. J'aime élargir mes connaissances en regardant des vidéos éducatives, en suivant des cours gratuits en ligne et en explorant de nouvelles ressources. Cette curiosité me permet de rester motivé et adaptable aux nouvelles technologies.",
+    kaggleDownload: 'Télécharger les Certificats Kaggle',
+
+    claudeTitle: 'Certification Claude AI',
+    claudeDate: 'Délivré : 2026',
+    claudeDesc: "L'IA prend une place de plus en plus centrale dans tous les domaines, donc savoir bien l'utiliser est tout aussi important que de savoir la développer. J'ai suivi ces certifications pour mieux comprendre comment travailler efficacement avec des outils IA comme Claude.",
+    claudeDownload: 'Télécharger les Certificats Claude',
   },
 };
 
@@ -83,6 +91,7 @@ const t = computed(() => translations[currentLang.value]);
 
     <div class="block" v-reveal="{ delay: 150 }">
       <h3 class="block-title">{{ t.section2 }}</h3>
+
       <div class="cert-card surface-card">
         <div class="cert-badge">
           <img src="/images/kaggle.png" alt="Kaggle Logo" />
@@ -100,11 +109,24 @@ const t = computed(() => translations[currentLang.value]);
           </a>
         </div>
       </div>
-    </div>
 
-    <div class="block" v-reveal="{ delay: 200 }">
-      <h3 class="block-title">{{ t.section3 }}</h3>
-      <p class="learning-text surface-card">{{ t.learnText }}</p>
+      <div class="cert-card surface-card">
+        <div class="cert-badge">
+          <img src="/images/claude.png" alt="Claude Logo" />
+        </div>
+        <div class="cert-body">
+          <h4>{{ t.claudeTitle }}</h4>
+          <p class="issuer">Anthropic · {{ t.claudeDate }}</p>
+          <p class="desc">{{ t.claudeDesc }}</p>
+          <div class="cert-skills">
+            <span class="skill-tag">AI Tools</span>
+            <span class="skill-tag">Prompting</span>
+          </div>
+          <a class="download-tag" href="/pdfs/Certifs-Claude.pdf" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-arrow-up-right-from-square"></i> {{ t.claudeDownload }}
+          </a>
+        </div>
+      </div>
     </div>
   </SectionShell>
 </template>
@@ -138,6 +160,10 @@ const t = computed(() => translations[currentLang.value]);
   display: flex;
   gap: 1.25rem;
   padding: 2rem;
+}
+
+.cert-card + .cert-card {
+  margin-top: 1.5rem;
 }
 
 .edu-icon {
@@ -226,13 +252,6 @@ const t = computed(() => translations[currentLang.value]);
   border-radius: var(--radius-pill);
   font-size: 0.72rem;
   font-weight: 600;
-}
-
-.learning-text {
-  padding: 2rem;
-  color: var(--color-text-secondary);
-  line-height: 1.6;
-  border-left: 3px solid var(--color-accent);
 }
 
 @media (max-width: 600px) {
