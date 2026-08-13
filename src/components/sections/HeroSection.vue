@@ -4,6 +4,7 @@ import { globalState } from '../../state.js';
 import { useLenis } from '../../composables/useLenis.js';
 import SectionShell from '../ui/SectionShell.vue';
 import AppButton from '../ui/AppButton.vue';
+import cvUrl from '../../../public/pdfs/CV_Fayala_Hakim.pdf';
 
 const currentLang = computed(() => globalState.lang);
 const { scrollTo } = useLenis();
@@ -43,6 +44,7 @@ const t = computed(() => {
       : "Je suis en 3ème année du cycle ingénieur, à la recherche d'un stage de fin d'études de 6 mois, dans le domaine de l'intelligence artificielle ou du machine learning.",
     ctaProjects: isEn ? 'View projects' : 'Voir les projets',
     ctaContact: isEn ? 'Get in touch' : 'Me contacter',
+    ctaCv: isEn ? 'View CV' : 'Voir mon CV',
     cardName: 'Fayala Hakim',
     cardRole: isEn ? 'Engineering Student' : 'Étudiant Ingénieur',
     location: isEn ? 'Saint-Étienne, France' : 'Saint-Étienne, France',
@@ -64,6 +66,9 @@ const t = computed(() => {
         <div class="hero-actions">
           <AppButton href="#projects" @click.prevent="scrollTo('#projects')">{{ t.ctaProjects }}</AppButton>
           <AppButton href="#contact" variant="secondary" @click.prevent="scrollTo('#contact')">{{ t.ctaContact }}</AppButton>
+          <AppButton :href="cvUrl" target="_blank" variant="secondary">
+            <i class="fa-solid fa-file-pdf"></i> {{ t.ctaCv }}
+          </AppButton>
         </div>
       </div>
 
