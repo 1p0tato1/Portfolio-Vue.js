@@ -4,6 +4,7 @@ import { globalState } from '../../state.js';
 import { useLenis } from '../../composables/useLenis.js';
 import SectionShell from '../ui/SectionShell.vue';
 import AppButton from '../ui/AppButton.vue';
+import HeroBeams from './HeroBeams.vue';
 import cvUrl from '../../../public/pdfs/CV_Fayala_Hakim.pdf';
 
 const currentLang = computed(() => globalState.lang);
@@ -58,8 +59,10 @@ const t = computed(() => {
 </script>
 
 <template>
-  <SectionShell id="hero" center>
-    <div class="hero-grid">
+  <div class="hero-wrapper">
+    <HeroBeams />
+    <SectionShell id="hero" center>
+      <div class="hero-grid">
       <div class="hero-copy" v-reveal>
         <h1 class="hero-title">{{ t.headline }}</h1>
         <p class="hero-sub">{{ t.sub }}</p>
@@ -114,10 +117,20 @@ const t = computed(() => {
         </div>
       </div>
     </div>
-  </SectionShell>
+    </SectionShell>
+  </div>
 </template>
 
 <style scoped>
+.hero-wrapper {
+  position: relative;
+}
+
+.hero-wrapper :deep(.section-shell) {
+  position: relative;
+  z-index: 1;
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
