@@ -131,6 +131,14 @@ const t = computed(() => {
   z-index: 1;
 }
 
+/* Fades the hero's own background out over its last quarter, so the page-wide
+   Dither background (fixed behind everything) shows through gradually instead
+   of cutting straight from one effect to the other. */
+.hero-wrapper :deep(.hero-beams) {
+  mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;

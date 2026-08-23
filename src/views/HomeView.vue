@@ -5,10 +5,12 @@ import SkillsSection from '../components/sections/SkillsSection.vue';
 import CertificationsSection from '../components/sections/CertificationsSection.vue';
 import ProjectsSection from '../components/sections/ProjectsSection.vue';
 import ContactSection from '../components/sections/ContactSection.vue';
+import SiteDither from '../components/layout/SiteDither.vue';
 </script>
 
 <template>
   <div>
+    <SiteDither />
     <HeroSection />
     <ExperienceSection />
     <SkillsSection />
