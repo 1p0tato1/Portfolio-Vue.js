@@ -28,10 +28,10 @@ const translations = {
     kaggleDesc: 'I completed several Kaggle online course certifications, which gave me hands-on experience in data science, machine learning, and AI. They’re very practical, with interactive coding exercises and real-world projects that helped me strengthen my skills.',
     kaggleDownload: 'Download Kaggle Certificates',
 
-    claudeTitle: 'Claude AI Certification',
+    claudeTitle: 'Anthropic Academy Certification',
     claudeDate: 'Issued: 2026',
     claudeDesc: 'AI is becoming a central part of every field, so knowing how to use it well is just as important as knowing how to build with it. I completed these certifications to better understand how to work effectively with AI tools like Claude.',
-    claudeDownload: 'Download Claude Certificates',
+    claudeDownload: 'Download Certificates',
   },
   fr: {
     pageTitle: 'Diplômes & Certifications',
@@ -55,10 +55,10 @@ const translations = {
     kaggleDesc: "J'ai complété plusieurs certifications Kaggle, acquérant une expérience pratique en science des données, machine learning et IA grâce à des exercices de codage interactifs et des projets concrets.",
     kaggleDownload: 'Télécharger les Certificats Kaggle',
 
-    claudeTitle: 'Certification Claude AI',
+    claudeTitle: 'Certification Anthropic Academy',
     claudeDate: 'Délivré : 2026',
     claudeDesc: "L'IA prend une place de plus en plus centrale dans tous les domaines, donc savoir bien l'utiliser est tout aussi important que de savoir la développer. J'ai suivi ces certifications pour mieux comprendre comment travailler efficacement avec des outils IA comme Claude.",
-    claudeDownload: 'Télécharger les Certificats Claude',
+    claudeDownload: 'Télécharger les Certificats',
   },
 };
 
