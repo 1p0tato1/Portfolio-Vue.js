@@ -1,40 +1,13 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { computed } from 'vue';
 import { globalState } from '../../state.js';
 import { useLenis } from '../../composables/useLenis.js';
 import SectionShell from '../ui/SectionShell.vue';
 import AppButton from '../ui/AppButton.vue';
-import HeroBeams from './HeroBeams.vue';
 import cvUrl from '../../../public/pdfs/CV_Fayala_Hakim.pdf';
 
 const currentLang = computed(() => globalState.lang);
 const { scrollTo } = useLenis();
-
-const cardWrapper = ref(null);
-const cardInner = ref(null);
-const glareStyle = ref({});
-
-const handleMouseMove = (e) => {
-  if (!cardWrapper.value || !cardInner.value) return;
-  const rect = cardWrapper.value.getBoundingClientRect();
-  const px = (e.clientX - rect.left) / rect.width - 0.5;
-  const py = (e.clientY - rect.top) / rect.height - 0.5;
-
-  const MAX_TILT = 8;
-  const rx = (-py * MAX_TILT).toFixed(2);
-  const ry = (px * MAX_TILT).toFixed(2);
-
-  cardInner.value.style.transform = `rotateY(${ry}deg) rotateX(${rx}deg)`;
-  glareStyle.value = {
-    background: `radial-gradient(circle at ${50 + px * 50}% ${50 + py * 50}%, rgba(255,255,255,0.25), transparent 60%)`,
-  };
-};
-
-const resetTilt = () => {
-  if (!cardInner.value) return;
-  cardInner.value.style.transform = 'rotateY(0deg) rotateX(0deg)';
-  glareStyle.value = { background: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.25), transparent 60%)' };
-};
 
 const t = computed(() => {
   const isEn = currentLang.value === 'en';
@@ -60,7 +33,6 @@ const t = computed(() => {
 
 <template>
   <div class="hero-wrapper">
-    <HeroBeams />
     <SectionShell id="hero" center>
       <div class="hero-grid">
       <div class="hero-copy" v-reveal>
@@ -75,14 +47,8 @@ const t = computed(() => {
         </div>
       </div>
 
-      <div
-        class="profile-wrapper"
-        v-reveal="{ delay: 150 }"
-        ref="cardWrapper"
-        @mousemove="handleMouseMove"
-        @mouseleave="resetTilt"
-      >
-        <div class="profile-card" ref="cardInner">
+      <div class="profile-wrapper" v-reveal="{ delay: 150 }">
+        <div class="profile-card">
           <div class="face-scroll">
             <header class="face-header">
               <img src="/images/profile-transparent-picture.png" alt="Fayala Hakim" class="face-avatar" />
@@ -113,7 +79,6 @@ const t = computed(() => {
               </div>
             </section>
           </div>
-          <span class="glare" :style="glareStyle"></span>
         </div>
       </div>
     </div>
@@ -124,19 +89,6 @@ const t = computed(() => {
 <style scoped>
 .hero-wrapper {
   position: relative;
-}
-
-.hero-wrapper :deep(.section-shell) {
-  position: relative;
-  z-index: 1;
-}
-
-/* Fades the hero's own background out over its last quarter, so the page-wide
-   Dither background (fixed behind everything) shows through gradually instead
-   of cutting straight from one effect to the other. */
-.hero-wrapper :deep(.hero-beams) {
-  mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
 }
 
 .hero-grid {
@@ -167,7 +119,6 @@ const t = computed(() => {
 .profile-wrapper {
   width: min(26rem, 90vw);
   min-height: 30rem;
-  perspective: 2100px;
   position: relative;
   margin-inline: auto;
 }
@@ -183,15 +134,6 @@ const t = computed(() => {
   background: var(--color-bg-elevated);
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-lg);
-  transition: transform 0.4s var(--ease-premium);
-}
-
-.glare {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mix-blend-mode: overlay;
-  opacity: 0.4;
 }
 
 .face-scroll {

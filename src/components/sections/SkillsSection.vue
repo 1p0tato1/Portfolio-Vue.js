@@ -9,6 +9,7 @@ const t = computed(() => {
     title: isEn ? 'Skills' : 'Compétences',
     subtitle: isEn ? 'Discover the skills I have acquired throughout my journey' : "Découvrez les compétences que j'ai acquises tout au long de mon parcours",
 
+    expTitle: isEn ? 'Expertise' : 'Expertise',
     techTitle: isEn ? 'Technical Skills' : 'Compétences Techniques',
     softTitle: isEn ? 'Soft Skills' : 'Compétences Humaines',
     cats: {
